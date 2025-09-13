@@ -15,7 +15,7 @@ This file contains the detailed steps you need to follow for the lab.
 ## Part 1: JavaScript Fundamentals (45 minutes)
 
 ### Task A: Variables & Functions
-1. Create a file `mathUtils.js` inside `modules/` folder.
+1. Create a file **`mathUtils.js`** inside `modules/` folder.
 2. Write functions:
 ```javascript
 export function add(a, b) {
@@ -26,18 +26,31 @@ export function multiply(a, b) {
   return a * b;
 }
 ```
-3. Test in `index.js`:
+3. Create **`index.js`** and test:
 ```javascript
 import { add, multiply } from './modules/mathUtils.js';
 
-console.log("Add:", add(2, 3));        // 5
+console.log("Add:", add(2, 3));          // 5
 console.log("Multiply:", multiply(4, 2)); // 8
 ```
+4. **Run the code:**
+   - If using **VS Code**:
+     - Open terminal inside VS Code (**View → Terminal**).
+     - Run:
+       ```bash
+       node index.js
+       ```
+   - If you get an error with `import/export`, update **`package.json`** to include:
+     ```json
+     {
+       "type": "module"
+     }
+     ```
 
 ---
 
 ### Task B: Arrays & Objects
-1. Create `students.js` inside `modules/`.
+1. Create **`students.js`** inside `modules/`.
 2. Define an array of student objects:
 ```javascript
 export const students = [
@@ -46,7 +59,7 @@ export const students = [
   { name: "Charlie", language: "Java" }
 ];
 ```
-3. In `index.js`, loop through and print:
+3. In **`index.js`**, loop through and print:
 ```javascript
 import { students } from './modules/students.js';
 
@@ -54,13 +67,24 @@ students.forEach(s => {
   console.log(`${s.name} loves ${s.language}`);
 });
 ```
+4. **Run the code:**
+   - In **VS Code terminal**:
+     ```bash
+     node index.js
+     ```
+   - You should see:
+     ```
+     Alice loves JavaScript
+     Bob loves Python
+     Charlie loves Java
+     ```
 
 ---
 
 ## Part 2: Modular Programming (45 minutes)
 
 ### Task A: Organizing Modules
-1. Inside `modules/`, create `team.js`:
+1. Inside `modules/`, create **`team.js`**:
 ```javascript
 import { students } from './students.js';
 
@@ -96,7 +120,7 @@ export function divide(a, b) {
 ---
 
 ### Task B: Testing with Assertions
-1. Create `test.js`.
+1. Create **`test.js`**.
 2. Write simple tests:
 ```javascript
 import { add, multiply } from './modules/mathUtils.js';
@@ -116,7 +140,7 @@ node test.js
 
 1. Push your code to your Git branch (`feature-yourname`).
 2. Open a Pull Request with your lab work.
-3. Create a file `reflection.md` and answer the reflection questions.
+3. Create a file **`reflection.md`** and answer the reflection questions.
 
 ---
 
