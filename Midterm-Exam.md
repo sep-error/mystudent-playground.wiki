@@ -38,22 +38,66 @@
 5. Push your branch and open a Pull Request on GitHub. (10 pts)  
 
 ---
-
 ### Section 2 – JavaScript Fundamentals (30 pts)
-6. Create a folder `midterm-js-fullname/` in your repo. Inside, make:  
-   - `mathUtils.js` with functions:  
-     ```javascript
-     export function add(a, b) { return a + b; }
-     export function multiply(a, b) { return a * b; }
-     ```  
-   - `index.js` that imports and tests them.  
-   (15 pts)  
 
-7. Extend the program by creating `students.js` that exports an array of student objects, then loop over them in `index.js` and print:  
+Create a folder named **`midterm-js-fullname/`** in your repository (replace *fullname* with your actual full name). Inside this folder, complete the following tasks:  
+
+#### Task A – Math Utilities (15 pts)  
+1. Inside `midterm-js-fullname/`, create a file named **`mathUtils.js`**.  
+2. Write and export two functions:  
+   ```javascript
+   export function add(a, b) { 
+     return a + b; 
+   }
+
+   export function multiply(a, b) { 
+     return a * b; 
+   }
+   ```  
+3. Create another file named **`index.js`**.  
+4. Import the functions from `mathUtils.js` into `index.js`.  
+   ```javascript
+   import { add, multiply } from './mathUtils.js';
+
+   console.log("Add:", add(2, 3));        // 5
+   console.log("Multiply:", multiply(4, 2)); // 8
+   ```  
+5. Run the file in VS Code terminal using:  
+   ```bash
+   node index.js
+   ```  
+   (Make sure you have `"type": "module"` in your **package.json** if you get an import/export error.)  
+
+---
+
+#### Task B – Student List (15 pts)  
+1. Create another file in the same folder called **`students.js`**.  
+2. Export an array of student objects like this:  
+   ```javascript
+   export const students = [
+     { name: "Alice", language: "JavaScript" },
+     { name: "Bob", language: "Python" }
+   ];
+   ```  
+3. In **`index.js`**, import the array from `students.js`.  
+   ```javascript
+   import { students } from './students.js';
+   ```  
+4. Loop through the array and print each student’s name with their favorite language:  
+   ```javascript
+   students.forEach(s => {
+     console.log(`${s.name} loves ${s.language}`);
+   });
+   ```  
+5. Run the file again in VS Code terminal:  
+   ```bash
+   node index.js
+   ```  
+6. Expected output:  
    ```
+   Add: 5
+   Multiply: 8
    Alice loves JavaScript
    Bob loves Python
-   ```  
-   (15 pts)  
-
+   ```
 ---
