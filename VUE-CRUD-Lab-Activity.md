@@ -195,10 +195,10 @@ Add the **CORS middleware** to your Node.js API.
 In your server.js, add this at the top before routes:
 import cors from 'cors';
 
-`const corsOptions = {
-  origin: 'http://localhost:5173',  // your Vue app origin
+```const corsOptions = {
+  origin: 'http://localhost:5173',
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type'],
-};`
+};```
 
 app.use(cors(corsOptions));
