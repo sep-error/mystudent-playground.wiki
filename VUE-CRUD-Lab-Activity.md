@@ -169,3 +169,36 @@ button {
 ---
 
 ✅ This activity connects your Vue frontend with your backend CRUD API, completing the full-stack workflow.
+
+---
+
+## ⚙️ Troubleshooting: CORS (Cross-Origin Resource Sharing)
+
+### ❓ What is CORS?
+CORS (Cross-Origin Resource Sharing) is a browser security feature that blocks requests between **different origins**.  
+For example:
+- Your **Vue app** runs at `http://localhost:5173`
+- Your **API server** runs at `http://localhost:3000`
+
+Since these are **different ports**, the browser blocks the requests unless the backend explicitly allows them.
+
+---
+
+### 🚑 Quick Fix (Recommended for Development)
+Add the **CORS middleware** to your Node.js API.
+
+1. Open your API project folder.
+2. Install CORS:
+   ```bash
+   npm install cors
+
+In your server.js, add this at the top before routes:
+import cors from 'cors';
+
+`const corsOptions = {
+  origin: 'http://localhost:5173',  // your Vue app origin
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type'],
+};`
+
+app.use(cors(corsOptions));
