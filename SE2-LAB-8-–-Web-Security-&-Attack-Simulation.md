@@ -1,5 +1,3 @@
-# SE2 LAB 8 – Web Security & Attack Simulation
-
 ## 🧠 Purpose of This Laboratory
 
 This laboratory introduces students to **web application security** by simulating common attacks and implementing basic defenses.
